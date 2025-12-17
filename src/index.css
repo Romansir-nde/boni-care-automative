@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Industrial Red */
+    --primary: 0 85% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark Steel Gray */
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 5% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Red accent */
+    --accent: 0 85% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 5% 85%;
+    --input: 0 5% 85%;
+    --ring: 0 85% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors */
+    --steel: 0 0% 20%;
+    --steel-light: 0 0% 35%;
+    --industrial: 0 85% 45%;
+    --industrial-dark: 0 85% 35%;
+    --charcoal: 0 0% 8%;
+    --rust: 15 70% 40%;
+
+    /* Font families */
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 85% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 85% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  
+  .font-body {
+    font-family: var(--font-body);
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80;
+  }
+  
+  .bg-industrial-gradient {
+    background: linear-gradient(135deg, hsl(var(--charcoal)) 0%, hsl(var(--steel)) 50%, hsl(var(--charcoal)) 100%);
+  }
+  
+  .bg-hero-overlay {
+    background: linear-gradient(to bottom, hsl(var(--charcoal) / 0.8) 0%, hsl(var(--charcoal) / 0.6) 100%);
+  }
+
+  .bg-rust-gradient {
+    background: linear-gradient(135deg, hsl(var(--industrial-dark)) 0%, hsl(var(--rust)) 100%);
+  }
+}
